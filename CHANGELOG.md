@@ -26,6 +26,10 @@ Because users sync `main` at any time, the `Unreleased` section is always accura
 
 ### Added
 
+- **Alerts** (opt-in): add a webhook in **Settings** → **Alerts**, or an
+  [Echobell](https://echobell.one) channel to get them on your phone. Searchkeep then tells you when a
+  sync keeps failing, it locks itself, a site's weekly clicks drop by 30% or more, or an app gets a
+  new 1 or 2 star review. `ALERT_WEBHOOK_URL` does the same for scripted setups.
 - **Share** makes a picture of your growth to post or send: on Overview (sites and apps), AI crawlers
   and AI referrals. It shows the change against the previous period (or the total), the trend and
   the Searchkeep mark, wide or square, dark or light, and can leave out the site's name or the exact

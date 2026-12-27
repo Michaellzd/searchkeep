@@ -1,3 +1,4 @@
+import { listAlertChannels } from '../alerts.js';
 import { findSite, SearchkeepError, segmentsEnabled, webAnalyticsAccountId } from '../config.js';
 import { safeMessage } from '../errors.js';
 import { SourceError } from '../http.js';
@@ -283,6 +284,15 @@ export async function setupStatus(ctx: OpsContext, p: { readiness: ReadinessRepo
     label: 'Writes to external systems',
     status: 'ok',
     detail: config.enableWrites ? 'Enabled (submit_sitemap and reply_review allowed).' : 'Disabled (read-only, default).',
+  });
+  const { channels } = await listAlertChannels(ctx);
+  add({
+    id: 'config.alerts',
+    label: 'Alerts',
+    status: channels.length === 0 ? 'skipped' : channels.some((c) => c.last && !c.last.ok) ? 'warn' : 'ok',
+    detail: channels.length
+      ? channels.map((c) => `${c.host}${c.last && !c.last.ok ? `: ${c.last.error}` : ''}`).join(', ')
+      : 'Off. Add a channel in Settings → Alerts.',
   });
   if (anyPlay)
     add({

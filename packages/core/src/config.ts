@@ -70,6 +70,8 @@ export interface SearchkeepConfig {
     /** Only this ad account (APPLE_ADS_ACCOUNT_ID); default every account the credentials see. */
     accountId: string | null;
   };
+  /** An alert channel set as a secret (ALERT_WEBHOOK_URL), besides those added in the dashboard. */
+  alerts: { webhookUrl: string | null };
   brandRegex: string | null;
   enableWrites: boolean;
   sync: {
@@ -308,6 +310,23 @@ export function vendorNumber(raw: string | null, errors: string[]): string | nul
   return v;
 }
 
+/** A usable https URL for alerts, or null. */
+export function alertWebhookUrl(raw: string): string | null {
+  try {
+    const url = new URL(raw.trim());
+    return url.protocol === 'https:' && !url.username && !url.password && url.href.length <= 2_000 ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** ALERT_WEBHOOK_URL. The error never repeats the value: the URL usually contains a token. */
+function alertWebhook(raw: string | null, errors: string[]): string | null {
+  const url = raw && alertWebhookUrl(raw);
+  if (raw && !url) errors.push('ALERT_WEBHOOK_URL must be an https:// URL without a user name or password.');
+  return url || null;
+}
+
 export function loadConfig(env: RawEnv): SearchkeepConfig {
   const errors: string[] = [];
   const sites = parseSites(str(env, 'SITES'), errors);
@@ -362,6 +381,7 @@ export function loadConfig(env: RawEnv): SearchkeepConfig {
       privateKey: normalizePem(str(env, 'APPLE_ADS_PRIVATE_KEY')),
       accountId: str(env, 'APPLE_ADS_ACCOUNT_ID'),
     },
+    alerts: { webhookUrl: alertWebhook(str(env, 'ALERT_WEBHOOK_URL'), errors) },
     brandRegex: brandRegex && compileBrandRegex(brandRegex) ? brandRegex : null,
     enableWrites: str(env, 'ENABLE_WRITES')?.toLowerCase() === 'true',
     sync: {

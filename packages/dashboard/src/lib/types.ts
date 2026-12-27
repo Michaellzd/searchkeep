@@ -435,6 +435,21 @@ export interface SyncSummary {
   message?: string | null;
 }
 
+export type AlertChannelType = 'webhook' | 'echobell';
+
+/** Where alerts go. The URL is a secret and stays on the server. */
+export interface AlertChannel {
+  id: string;
+  type: AlertChannelType;
+  host: string;
+  origin: 'dashboard' | 'secret';
+  last: { at: string; ok: boolean; type: string; error?: string } | null;
+}
+
+export interface AlertChannelsResponse {
+  channels: AlertChannel[];
+}
+
 export interface SetupStatusResponse {
   state: ReadinessState;
   ok: boolean;

@@ -125,6 +125,7 @@ are never shown, which is expected.
 | `APPLE_ADS_PRIVATE_KEY`   | optional | 14a         | The `private-key.pem` whose public key was uploaded                                                                                                                              |
 | `APPLE_ADS_ACCOUNT_ID`    | optional | 14a         | Read only this ad account; default every account the API user sees                                                                                                               |
 | `APP_STORE_PUBLIC_DATA`   | optional | 14a         | `true` to turn on the opt-in plugin that reads Apple's public App Store feeds (your app's rating and chart position)                                                             |
+| `ALERT_WEBHOOK_URL`       | optional | 14          | An alert webhook (https), instead of adding it in the dashboard. Treat it as a password                                                                                          |
 
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are required even if you use no Cloudflare data:
 they are how Searchkeep checks your Access setup. Values that do not parse (invalid JSON in `SITES`,
@@ -775,6 +776,13 @@ The output lists your sites, including each `bingSiteUrl` from `SITES`.
   and day are inspected with the URL Inspection API (2,000 per property and day; `inspect_url`
   uses the same quota). It needs no new permission: the service account's Restricted access is
   enough. Set `0` to turn it off.
+- **Alerts** (off by default): in the dashboard, **Settings** → **Alerts** → **Add channel**, and enter
+  an `https` webhook. For notifications and calls on a phone, choose **Echobell** and paste the
+  webhook URL of a channel in [Echobell](https://echobell.one). For scripted setups, set
+  `ALERT_WEBHOOK_URL` instead. Alerts are JSON `POST`s with `title`, `body` and `type` (`locked`,
+  `sync_failing`, `clicks_drop`, `low_reviews` or `test`). They name sites, apps, weekly clicks and
+  review titles, never queries, pages or credentials. **Verify:** **Test** next to the channel
+  arrives.
 
 **Verify:** `wrangler secret list` shows the names you set. `setup_status` reports whether writes are
 enabled.

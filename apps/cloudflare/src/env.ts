@@ -40,6 +40,8 @@ export interface Env {
   PLAY_PRIVATE_KEY?: string;
   /** Opt-in plugin: Apple's public App Store feeds (own app's rating and chart position). */
   APP_STORE_PUBLIC_DATA?: string;
+  /** Optional: an alert channel, besides those added in the dashboard. */
+  ALERT_WEBHOOK_URL?: string;
   /** Local development only: honoured exclusively for requests to localhost. */
   SEARCHKEEP_DEV?: string;
 }

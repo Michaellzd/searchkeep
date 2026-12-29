@@ -51,6 +51,11 @@ Because users sync `main` at any time, the `Unreleased` section is always accura
 
 ### Changed
 
+- `docs/deploy.md` documents the newer Cloudflare dashboard paths for the Access AUD tag
+  (**Additional settings**) and custom API tokens (**Start from scratch** with separate account and
+  zone policies), adds the `mcp-remote` bridge setup and troubleshooting note for stdio/CLI clients
+  without built-in OAuth, and notes Google Search Console's "Email address not found" lookup delay
+  for newly created service accounts.
 - The README is much shorter, and starts with **Ask Claude** and **Ask ChatGPT** buttons that open a
   chat with a question about Searchkeep, answered from `llms-full.txt`. The details moved to
   `docs/features.md`, `docs/architecture.md` and `docs/mcp.md`; `pnpm test` checks the routes, tools
